@@ -46,7 +46,7 @@ clear_stow_conflicts() {
 
 # write_file <content> <destination>
 write_file() {
-  local content="$1" dest="$2"
+  local dest="$1" content="$2"
 
   if [[ -e "$dest" ]] && ! ((FORCE)); then
     if ((DRY_RUN)); then
@@ -94,12 +94,16 @@ main() {
 
   run mkdir --parents "$ZDOTDIR"
 
-  write_file "export ZDOTDIR=${ZDOTDIR}
-source ${ZDOTDIR}/env.zsh" "$HOME/.zshenv"
-  write_file "source ${ZDOTDIR}/.zshenv" "$ZDOTDIR/.zshenv"
-  write_file "source ${ZDOTDIR}/logout.zsh" "$ZDOTDIR/.zlogout"
-  write_file "source ${ZDOTDIR}/profile.zsh" "$ZDOTDIR/.zprofile"
-  write_file "source ${ZDOTDIR}/rc.zsh" "$ZDOTDIR/.zshrc"
+  write_file "$HOME/.zshenv" "export ZDOTDIR=${ZDOTDIR}
+source ${ZDOTDIR}/env.zsh"
+  # write_file "source ${ZDOTDIR}/env.zsh" "$ZDOTDIR/.zshenv"
+  write_file "$ZDOTDIR/.zlogout" "source ${ZDOTDIR}/logout.zsh"
+  write_file "$ZDOTDIR/.zprofile" "source ${ZDOTDIR}/profile.zsh"
+  write_file "$ZDOTDIR/.zshrc" "source ${ZDOTDIR}/rc.zsh
+ KEYCHAIN_KEYS=(
+    ~/.ssh/gh
+)
+eval \"\$(keychain add --quiet --quick --eval \"\${KEYCHAIN_KEYS[@]}\")\""
   # On Windows/MSYS (git-bash, MSYS2, Cygwin), stow's symlinks often don't
   # work without elevated privileges/developer mode, so use winstow instead:
   # https://github.com/MathiasCodes/winstow
