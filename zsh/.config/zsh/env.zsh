@@ -48,8 +48,9 @@ export MANPAGER="nvim +Man!"
 
 # dotNET variables
 # https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-environment-variables
-export DOTNET_CLI_HOME="$XDG_STATE_HOME"/dotnet
-export DOTNET_ROOT="$XDG_STATE_HOME/dotnet"
+export DOTNET_CLI_HOME="$XDG_DATA_HOME"/dotnet
+export DOTNET_ROOT="$XDG_DATA_HOME/dotnet"
+export DOTNET_CLI_TELEMETRY_OPTOUT=1
 
 # always compile tex into a build directory
 export VIMTEX_OUTPUT_DIRECTORY="build"
