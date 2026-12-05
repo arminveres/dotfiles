@@ -1,6 +1,6 @@
 # General Settings
 set selection-clipboard clipboard
-set font 'MesloLGS Nerd Font 10'
+set font 'Mononoki Nerd Font 11'
 set scroll-step 50
 
 # keybinds
