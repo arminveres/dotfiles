@@ -24,11 +24,10 @@ alias gmt='git mergetool'
 # Pull the main or master branch for each submodule in a repo
 # NOTE(aver): this is non-recursive, consider adding an option for recursive if necessary
 function gsup() {
-  local default_branch
-  default_branch=$(git symbolic-ref refs/remotes/origin/HEAD | sed 's@^refs/remotes/origin/@@')
-  git submodule foreach \
-    "git checkout $default_branch \
-      && git pull origin $default_branch"
+  git submodule foreach '
+    branch=$(git symbolic-ref --short refs/remotes/origin/HEAD | sed "s@^origin/@@")
+    git checkout "$branch" && git pull origin "$branch"
+  '
 }
 
 # Worktree helpers
