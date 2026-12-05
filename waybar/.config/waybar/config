@@ -7,7 +7,7 @@
         "hyprland/workspaces"
     ],
     "modules-center": [
-        "custom/sleep-toggle",
+        "idle_inhibitor",
         "clock",
         "custom/notification"
     ],
@@ -106,11 +106,9 @@
         "on-click-right": "swaync-client -d -sw",
         "escape": true
     },
-    "custom/sleep-toggle": {
-        "on-click": "~/.config/waybar/inhibit-sleep-toggle.sh",
-        "return-type": "json",
-        "interval": 30,
-        "exec": "~/.config/waybar/get-sleep-status.sh",
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": { "activated": "", "deactivated": "" }
     }
 }
-// vim:ft=jsonc
+// vim:ft=json5
