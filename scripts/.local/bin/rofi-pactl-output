@@ -3,25 +3,37 @@
 set -e
 set -o pipefail
 
-if ! command -v pactl; then
-    message="Pactl not found, install first!"
-    printf "%s" "$message" 1>&2
-    notify-send "$message"
-    exit 1
-fi
-
-if echo "$XDG_SESSION_TYPE" | grep wayland -q; then
-    rofi_cmd="fuzzel --dmenu"
-    # rofi_cmd="wofi --dmenu --no-show-icons"
-else
-    rofi_cmd="rofi -dmenu -config ~/.config/rofi/config-select.rasi -no-show-icons"
-fi
-
-source="$(pactl list short sinks | cut -f 2 | $rofi_cmd -p "Change audio:")"
-inputs="$(pactl list sink-inputs short | cut -f 1)"
-
-for input in $inputs; do
-    pactl move-sink-input "$input" "$source"
+for cmd in pactl jq; do
+    if ! command -v "$cmd" >/dev/null; then
+        message="$cmd not found, install first!"
+        printf "%s\n" "$message" 1>&2
+        notify-send "$message"
+        exit 1
+    fi
 done
 
-pactl set-default-sink "$source"
+mapfile -t names < <(pactl -f json list sinks | jq -r '.[].name')
+mapfile -t descs < <(pactl -f json list sinks | jq -r '.[].description')
+
+# preselect the sink after the current default, wrapping to the first
+default="$(pactl get-default-sink)"
+next=0
+for i in "${!names[@]}"; do
+    [[ "${names[$i]}" == "$default" ]] && next=$(((i + 1) % ${#names[@]}))
+done
+
+if echo "$XDG_SESSION_TYPE" | grep wayland -q; then
+    rofi_cmd=(fuzzel --dmenu --index --select-index "$next")
+    # rofi_cmd="wofi --dmenu --no-show-icons"
+else
+    rofi_cmd=(rofi -dmenu -config ~/.config/rofi/config-select.rasi -no-show-icons -format i -selected-row "$next")
+fi
+
+index="$(printf "%s\n" "${descs[@]}" | "${rofi_cmd[@]}" -p "Change audio: ")"
+sink="${names[$index]}"
+
+for input in $(pactl list sink-inputs short | cut -f 1); do
+    pactl move-sink-input "$input" "$sink"
+done
+
+pactl set-default-sink "$sink"
