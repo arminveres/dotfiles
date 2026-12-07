@@ -14,9 +14,18 @@
     "modules-right": [
         "backlight",
         "battery",
+        "custom/tlp",
         "gamemode",
         "tray"
     ],
+    "custom/tlp": {
+        "return-type": "json",
+        "interval": 30,
+        "signal": 8,
+        "exec-if": "test -r /run/tlp/last_pwr",
+        "exec": "~/.config/waybar/scripts/tlp.sh",
+        "on-click": "~/.config/waybar/scripts/tlp.sh toggle"
+    },
     "tray": {
         "icon-size": 20,
         "spacing": 10

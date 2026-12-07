@@ -65,6 +65,13 @@ button:hover {
 #clock,
 #battery {
 }
+#custom-tlp {
+  margin: 0 4px;
+}
+#custom-tlp.saver {
+  color: #26a65b;
+}
+
 #battery.charging,
 #battery.plugged {
   color: #ffffff;
